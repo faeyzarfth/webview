@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutiara Bangsa - Future-Ready Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-mesh {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .card-modern {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-modern:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-modern {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-modern:hover::before {
+            left: 100%;
+        }
+        
+        .section-modern {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f0f0f0' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        
+        .stats-counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform-origin: left;
+            z-index: 9999;
+        }
+        
+        /* Mobile-first responsive design */
+        .hero-title {
+            font-size: 2.5rem;
+            line-height: 1.1;
+        }
+        
+        @media (min-width: 640px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 5rem;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .hero-title {
+                font-size: 6rem;
+            }
+        }
+        
+        /* Mobile navigation improvements */
+        .mobile-menu {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        /* Card responsiveness */
+        .card-modern {
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .card-modern {
+                margin-bottom: 0;
+            }
+        }
+        
+        /* Timeline responsive adjustments */
+        .timeline-mobile {
+            display: block;
+        }
+        
+        .timeline-desktop {
+            display: none;
+        }
+        
+        @media (min-width: 768px) {
+            .timeline-mobile {
+                display: none;
+            }
+            
+            .timeline-desktop {
+                display: block;
+            }
+        }
+        
+        /* Floating elements responsive */
+        .floating-elements {
+            display: none;
+        }
+        
+        @media (min-width: 1024px) {
+            .floating-elements {
+                display: block;
+            }
+        }
+        
+        /* Text size adjustments */
+        .section-title {
+            font-size: 2rem;
+            line-height: 1.2;
+        }
+        
+        @media (min-width: 640px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .section-title {
+                font-size: 4rem;
+            }
+        }
+        
+        /* Campus cards mobile optimization */
+        .campus-card-content {
+            padding: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .campus-card-content {
+                padding: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .campus-card-content {
+                padding: 2rem;
+            }
+        }
+        
+        /* Program section mobile layout */
+        .program-grid {
+            display: block;
+        }
+        
+        @media (min-width: 1024px) {
+            .program-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        /* Stats grid responsive */
+        .stats-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .stats-grid {
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+            }
+        }
+        
+        /* News section mobile optimization */
+        .news-featured {
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .news-featured {
+                margin-bottom: 0;
+            }
+        }
+        
+        /* Contact form mobile spacing */
+        .contact-form {
+            padding: 1.5rem;
+        }
+        
+        @media (min-width: 640px) {
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+        
+        /* Mission/Vision cards mobile stack */
+        .mission-vision-grid {
+            display: block;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .mission-vision-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .story-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .timeline-dot {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .value-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+                        <span class="text-white font-bold text-lg">MB</span>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold text-gray-800">Mutiara Bangsa</span>
+                        <div class="text-xs text-gray-500 font-medium">Future-Ready Education</div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">About</a>
+                    <a href="#schools" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Campuses</a>
+                    <a href="#programs" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Programs</a>
+                    <a href="#achievements" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Success</a>
+                    <a href="#news" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">News</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 transition-colors font-medium">Contact</a>
+                </div>
+                
+                <!-- CTA Button -->
+                <button class="hidden sm:block btn-modern text-white px-6 py-3 rounded-2xl font-semibold">
+                    Apply Now
+                </button>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 text-gray-700 hover:text-blue-600 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-full h-full bg-white z-40 lg:hidden">
+            <div class="flex flex-col h-full">
+                <div class="flex justify-between items-center p-6 border-b">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">MB</span>
+                        </div>
+                        <span class="text-lg font-bold text-gray-800">Mutiara Bangsa</span>
+                    </div>
+                    <button id="mobile-menu-close" class="p-2 text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex-1 py-8">
+                    <div class="space-y-2">
+                        <a href="#home" class="mobile-nav-link block px-6 py-4 text-lg font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Home</a>
+                        <a href="#about" class="mobile-nav-link block px-6 py-4 text-lg font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
+                        <a href="#schools" class="mobile-nav-link block px-6 py-4 text-lg font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Campuses</a>
+                        <a href="#programs" class="mobile-nav-link block px-6 py-4 text-lg font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Programs</a>
+                        <a href="#achievements" class="mobile-nav-link block px-6 py-4 text-lg font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Success</a>
+                        <a href="#news" class="mobile-nav-link block px-6 py-4 text-lg font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">News</a>
+                        <a href="#contact" class="mobile-nav-link block px-6 py-4 text-lg font-medium text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div class="p-6 border-t">
+                    <button class="w-full btn-modern text-white py-4 rounded-2xl font-semibold text-lg">
+                        Apply Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen gradient-mesh flex items-center justify-center text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        
+        <!-- Floating Elements - Hidden on mobile -->
+        <div class="floating-elements absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full floating" style="animation-delay: 0s;"></div>
+        <div class="floating-elements absolute top-40 right-20 w-16 h-16 bg-white/10 rounded-full floating" style="animation-delay: 2s;"></div>
+        <div class="floating-elements absolute bottom-40 left-20 w-12 h-12 bg-white/10 rounded-full floating" style="animation-delay: 4s;"></div>
+        
+        <div class="relative z-10 text-center max-w-6xl mx-auto px-4 sm:px-6">
+
+            
+            <h1 class="hero-title font-black mb-6 leading-tight">
+                Education
+                <span class="block text-yellow-300">Reimagined</span>
+            </h1>
+            
+            <p class="text-lg sm:text-xl md:text-2xl lg:text-3xl mb-8 opacity-90 max-w-4xl mx-auto leading-relaxed font-light px-4">
+                Where innovation meets excellence. Preparing students for a world that doesn't exist yet.
+            </p>
+            
+
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
+                <button class="btn-modern text-white px-8 py-4 rounded-2xl font-semibold text-lg shadow-2xl">
+                    Explore Programs
+                </button>
+                <button class="glass-effect text-white px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-white/20 transition-all">
+                    Campus Tour
+                </button>
+            </div>
+            
+
+
+        </div>
+    </section>
+
+    <!-- About Section - Clean & Elegant Design -->
+    <section id="about" class="section-modern py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Simple Header -->
+            <div class="text-center mb-20">
+                <span class="text-sm font-semibold text-blue-600 uppercase tracking-wider mb-4 block">About Mutiara Bangsa</span>
+                <h2 class="section-title font-bold text-gray-900 mb-6 leading-tight">
+                    Shaping Tomorrow's Leaders
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    For 25 years, we've been pioneering innovative education that prepares students for an ever-changing world.
+                </p>
+            </div>
+
+            <!-- Timeline - Mobile First Layout -->
+            <div class="relative mb-20">
+                <!-- Timeline Line - Desktop Only -->
+                <div class="timeline-desktop absolute top-1/2 left-0 right-0 h-0.5 bg-gray-200 transform -translate-y-1/2"></div>
+                
+                <div class="space-y-8 md:space-y-0 md:grid md:grid-cols-3 gap-12 relative">
+                    <!-- 1999 -->
+                    <div class="text-center group">
+                        <div class="relative">
+                            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10">
+                                <span class="text-white font-bold text-lg">99</span>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-blue-100 rounded-full -z-10 group-hover:scale-110 transition-transform duration-300"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">The Beginning</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Founded with a vision to create world-class education that prepares students for the future.
+                        </p>
+                    </div>
+
+                    <!-- 2005-2015 -->
+                    <div class="text-center group">
+                        <div class="relative">
+                            <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10">
+                                <span class="text-white font-bold text-lg">15</span>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-green-100 rounded-full -z-10 group-hover:scale-110 transition-transform duration-300"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Expansion</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Grew to six specialized campuses, each designed to nurture different talents and learning styles.
+                        </p>
+                    </div>
+
+                    <!-- Today -->
+                    <div class="text-center group">
+                        <div class="relative">
+                            <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 relative z-10">
+                                <span class="text-white font-bold text-lg">24</span>
+                            </div>
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-purple-100 rounded-full -z-10 group-hover:scale-110 transition-transform duration-300"></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Global Impact</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Now serving 8,000+ students worldwide with alumni in top universities across the globe.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid grid mb-20">
+                <div class="text-center p-6 bg-gray-50 rounded-2xl">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">25</div>
+                    <div class="text-sm text-gray-600 font-medium">Years of Excellence</div>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-2xl">
+                    <div class="text-3xl font-bold text-green-600 mb-2">6</div>
+                    <div class="text-sm text-gray-600 font-medium">Specialized Campuses</div>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-2xl">
+                    <div class="text-3xl font-bold text-purple-600 mb-2">8K+</div>
+                    <div class="text-sm text-gray-600 font-medium">Global Students</div>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-2xl">
+                    <div class="text-3xl font-bold text-orange-600 mb-2">100+</div>
+                    <div class="text-sm text-gray-600 font-medium">Countries Reached</div>
+                </div>
+            </div>
+
+            <!-- Mission & Vision - Mobile Stack, Desktop Side by Side -->
+            <div class="mission-vision-grid">
+                <!-- Mission Card -->
+                <div class="relative">
+                    <!-- Decorative Background -->
+                    <div class="absolute -top-8 -left-8 w-32 h-32 bg-blue-100 rounded-full opacity-20"></div>
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-green-100 rounded-full opacity-30"></div>
+                    
+                    <div class="relative z-10 bg-white p-8 rounded-3xl shadow-lg border border-gray-100 h-full">
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-green-500 rounded-2xl flex items-center justify-center">
+                                <span class="text-2xl text-white">🎯</span>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl font-bold text-gray-900">Our Mission</h3>
+                                <p class="text-blue-600 font-medium">What drives us every day</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                            We cultivate <strong class="text-blue-600">innovative thinkers</strong> and <strong class="text-green-600">compassionate leaders</strong> who will shape a better tomorrow through excellence in education, character development, and global citizenship.
+                        </p>
+                        
+                        <div class="bg-gradient-to-r from-blue-50 to-green-50 p-6 rounded-2xl">
+                            <p class="text-gray-600 leading-relaxed">
+                                Through cutting-edge teaching methods and technology integration, we build integrity, empathy, and leadership skills while preparing students for an interconnected world where they can make meaningful contributions to society.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vision Card -->
+                <div class="relative">
+                    <!-- Decorative Background -->
+                    <div class="absolute -top-8 -right-8 w-32 h-32 bg-orange-100 rounded-full opacity-20"></div>
+                    <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-pink-100 rounded-full opacity-30"></div>
+                    
+                    <div class="relative z-10 bg-white p-8 rounded-3xl shadow-lg border border-gray-100 h-full">
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-pink-500 rounded-2xl flex items-center justify-center">
+                                <span class="text-2xl text-white">🚀</span>
+                            </div>
+                            <div>
+                                <h3 class="text-3xl font-bold text-gray-900">Our Vision</h3>
+                                <p class="text-orange-600 font-medium">The future we're building</p>
+                            </div>
+                        </div>
+                        
+                        <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                            To be the <strong class="text-orange-600">leading educational institution</strong> that transforms lives and shapes the future by nurturing <strong class="text-pink-600">innovative minds</strong>, compassionate hearts, and global citizens.
+                        </p>
+                        
+                        <div class="bg-gradient-to-r from-orange-50 to-pink-50 p-6 rounded-2xl">
+                            <p class="text-gray-600 leading-relaxed">
+                                We envision a world where our graduates are the catalysts for positive change—leading breakthrough innovations, fostering international cooperation, and creating solutions that benefit all of humanity.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schools Section -->
+    <section id="schools" class="section-modern py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-purple-100 text-purple-600 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                    Our Global Network
+                </span>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 mb-6">
+                    Six Campuses,
+                    <span class="text-gradient block">Infinite Possibilities</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Each campus is a unique ecosystem of learning, innovation, and growth
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Campus 1 -->
+                <div class="card-modern rounded-3xl overflow-hidden group">
+                    <div class="h-64 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 right-4 glass-effect px-3 py-1 rounded-full text-white text-sm font-medium">
+                            Flagship
+                        </div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <div class="text-3xl mb-2">🏛️</div>
+                            <h3 class="text-2xl font-bold">MB Cipondoh</h3>
+                            <p class="text-sm opacity-90">Heritage Campus</p>
+                        </div>
+                    </div>
+                    <div class="campus-card-content">
+                        <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-3">Mutiara Bangsa 1</h3>
+                        <p class="text-sm md:text-base text-gray-600 mb-4 md:mb-6 leading-relaxed">Our founding campus where tradition meets innovation. State-of-the-art facilities with a rich 25-year legacy.</p>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <span class="text-blue-600 font-semibold text-xs md:text-sm">Cipondoh Indah, Tangerang</span>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold text-xs md:text-sm group-hover:translate-x-1 transition-transform text-left sm:text-right">
+                                Explore →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campus 2 -->
+                <div class="card-modern rounded-3xl overflow-hidden group">
+                    <div class="h-64 bg-gradient-to-br from-green-400 via-green-500 to-emerald-600 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 right-4 glass-effect px-3 py-1 rounded-full text-white text-sm font-medium">
+                            STEM Hub
+                        </div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <div class="text-3xl mb-2">🔬</div>
+                            <h3 class="text-2xl font-bold">MB Jurumudi</h3>
+                            <p class="text-sm opacity-90">Innovation Center</p>
+                        </div>
+                    </div>
+                    <div class="campus-card-content">
+                        <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-3">Mutiara Bangsa 2</h3>
+                        <p class="text-sm md:text-base text-gray-600 mb-4 md:mb-6 leading-relaxed">Advanced STEM facilities with cutting-edge laboratories and research centers for future scientists.</p>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <span class="text-green-600 font-semibold text-xs md:text-sm">Jurumudi, Tangerang</span>
+                            <button class="text-green-600 hover:text-green-800 font-semibold text-xs md:text-sm group-hover:translate-x-1 transition-transform text-left sm:text-right">
+                                Explore →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campus 3 -->
+                <div class="card-modern rounded-3xl overflow-hidden group">
+                    <div class="h-64 bg-gradient-to-br from-purple-400 via-purple-500 to-indigo-600 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 right-4 glass-effect px-3 py-1 rounded-full text-white text-sm font-medium">
+                            Global
+                        </div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <div class="text-3xl mb-2">🌏</div>
+                            <h3 class="text-2xl font-bold">MB Jelambar</h3>
+                            <p class="text-sm opacity-90">Cultural Hub</p>
+                        </div>
+                    </div>
+                    <div class="campus-card-content">
+                        <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-3">Mutiara Bangsa 3</h3>
+                        <p class="text-sm md:text-base text-gray-600 mb-4 md:mb-6 leading-relaxed">International programs with emphasis on global perspectives and cultural diversity.</p>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <span class="text-purple-600 font-semibold text-xs md:text-sm">Jelambar Baru, Jakarta</span>
+                            <button class="text-purple-600 hover:text-purple-800 font-semibold text-xs md:text-sm group-hover:translate-x-1 transition-transform text-left sm:text-right">
+                                Explore →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campus 5 -->
+                <div class="card-modern rounded-3xl overflow-hidden group">
+                    <div class="h-48 md:h-64 bg-gradient-to-br from-orange-400 via-orange-500 to-red-600 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 right-4 glass-effect px-2 md:px-3 py-1 rounded-full text-white text-xs md:text-sm font-medium">
+                            Creative
+                        </div>
+                        <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 text-white">
+                            <div class="text-2xl md:text-3xl mb-2">🎨</div>
+                            <h3 class="text-xl md:text-2xl font-bold">MB Pakojan</h3>
+                            <p class="text-xs md:text-sm opacity-90">Arts Campus</p>
+                        </div>
+                    </div>
+                    <div class="campus-card-content">
+                        <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-3">Mutiara Bangsa 5</h3>
+                        <p class="text-sm md:text-base text-gray-600 mb-4 md:mb-6 leading-relaxed">Creativity-focused campus celebrating arts, design, and innovative expression.</p>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <span class="text-orange-600 font-semibold text-xs md:text-sm">Pakojan, Tangerang</span>
+                            <button class="text-orange-600 hover:text-orange-800 font-semibold text-xs md:text-sm group-hover:translate-x-1 transition-transform text-left sm:text-right">
+                                Explore →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campus 6 -->
+                <div class="card-modern rounded-3xl overflow-hidden group">
+                    <div class="h-48 md:h-64 bg-gradient-to-br from-teal-400 via-teal-500 to-cyan-600 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 right-4 glass-effect px-2 md:px-3 py-1 rounded-full text-white text-xs md:text-sm font-medium">
+                            Tech Hub
+                        </div>
+                        <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 text-white">
+                            <div class="text-2xl md:text-3xl mb-2">💻</div>
+                            <h3 class="text-xl md:text-2xl font-bold">MB Vila Permata</h3>
+                            <p class="text-xs md:text-sm opacity-90">Digital Campus</p>
+                        </div>
+                    </div>
+                    <div class="campus-card-content">
+                        <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-3">Mutiara Bangsa 6</h3>
+                        <p class="text-sm md:text-base text-gray-600 mb-4 md:mb-6 leading-relaxed">Technology and digital innovation hub pioneering next-generation learning methodologies.</p>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <span class="text-teal-600 font-semibold text-xs md:text-sm">Vila Permata, Tangerang</span>
+                            <button class="text-teal-600 hover:text-teal-800 font-semibold text-xs md:text-sm group-hover:translate-x-1 transition-transform text-left sm:text-right">
+                                Explore →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campus 7 -->
+                <div class="card-modern rounded-3xl overflow-hidden group">
+                    <div class="h-48 md:h-64 bg-gradient-to-br from-indigo-400 via-indigo-500 to-blue-600 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 right-4 glass-effect px-2 md:px-3 py-1 rounded-full text-white text-xs md:text-sm font-medium">
+                            R&D Center
+                        </div>
+                        <div class="absolute bottom-4 md:bottom-6 left-4 md:left-6 text-white">
+                            <div class="text-2xl md:text-3xl mb-2">🚀</div>
+                            <h3 class="text-xl md:text-2xl font-bold">MB Citra Maja</h3>
+                            <p class="text-xs md:text-sm opacity-90">Future Lab</p>
+                        </div>
+                    </div>
+                    <div class="campus-card-content">
+                        <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-3">Mutiara Bangsa 7</h3>
+                        <p class="text-sm md:text-base text-gray-600 mb-4 md:mb-6 leading-relaxed">Research and development campus fostering innovation, entrepreneurship, and future technologies.</p>
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <span class="text-indigo-600 font-semibold text-xs md:text-sm">Citra Maja Raya, Lebak</span>
+                            <button class="text-indigo-600 hover:text-indigo-800 font-semibold text-xs md:text-sm group-hover:translate-x-1 transition-transform text-left sm:text-right">
+                                Explore →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="section-modern py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-green-100 text-green-600 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                    Academic Excellence
+                </span>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 mb-6">
+                    Programs That
+                    <span class="text-gradient block">Transform Lives</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    From early years to university preparation, every program is designed to unlock potential
+                </p>
+            </div>
+            
+            <div class="space-y-12">
+                <!-- Early Years -->
+                <div class="card-modern rounded-3xl overflow-hidden">
+                    <div class="program-grid">
+                        <div class="bg-gradient-to-br from-pink-400 to-rose-500 p-12 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black/10"></div>
+                            <div class="text-center text-white relative z-10">
+                                <div class="text-6xl mb-6">🌱</div>
+                                <h3 class="text-3xl font-bold mb-2">Early Years</h3>
+                                <p class="text-lg opacity-90">Ages 3-6</p>
+                            </div>
+                        </div>
+                        <div class="p-6 md:p-8 lg:p-12">
+                            <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-gray-800 mb-4 md:mb-6">Foundation for Life</h3>
+                            <p class="text-sm md:text-base lg:text-lg text-gray-600 mb-6 md:mb-8 leading-relaxed">
+                                Our play-based Montessori-inspired approach nurtures natural curiosity, creativity, and social-emotional development through hands-on exploration and discovery.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 mb-6 md:mb-8">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-pink-500 rounded-full flex-shrink-0"></div>
+                                    <span class="text-sm md:text-base text-gray-700">Montessori Method</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-pink-500 rounded-full flex-shrink-0"></div>
+                                    <span class="text-sm md:text-base text-gray-700">Multilingual Environment</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-pink-500 rounded-full flex-shrink-0"></div>
+                                    <span class="text-sm md:text-base text-gray-700">Creative Arts Integration</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-pink-500 rounded-full flex-shrink-0"></div>
+                                    <span class="text-sm md:text-base text-gray-700">Nature-Based Learning</span>
+                                </div>
+                            </div>
+                            <button class="bg-pink-500 text-white px-6 md:px-8 py-3 md:py-4 rounded-2xl font-semibold hover:bg-pink-600 transition-colors text-sm md:text-base">
+                                Discover Program
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Primary School -->
+                <div class="card-modern rounded-3xl overflow-hidden">
+                    <div class="grid lg:grid-cols-2">
+                        <div class="p-12 order-2 lg:order-1">
+                            <h3 class="text-3xl font-bold text-gray-800 mb-6">Primary Excellence</h3>
+                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                                Building strong academic foundations through our internationally recognized Cambridge curriculum, enhanced with STEAM integration and project-based learning.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 mb-8">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                    <span class="text-gray-700">Cambridge Primary</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                    <span class="text-gray-700">STEAM Integration</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                    <span class="text-gray-700">Project-Based Learning</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                    <span class="text-gray-700">Digital Literacy</span>
+                                </div>
+                            </div>
+                            <button class="bg-blue-500 text-white px-8 py-4 rounded-2xl font-semibold hover:bg-blue-600 transition-colors">
+                                View Curriculum
+                            </button>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-400 to-indigo-500 p-12 flex items-center justify-center relative overflow-hidden order-1 lg:order-2">
+                            <div class="absolute inset-0 bg-black/10"></div>
+                            <div class="text-center text-white relative z-10">
+                                <div class="text-6xl mb-6">📚</div>
+                                <h3 class="text-3xl font-bold mb-2">Primary School</h3>
+                                <p class="text-lg opacity-90">Ages 6-11</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary School -->
+                <div class="card-modern rounded-3xl overflow-hidden">
+                    <div class="grid lg:grid-cols-2">
+                        <div class="bg-gradient-to-br from-green-400 to-emerald-500 p-12 flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-black/10"></div>
+                            <div class="text-center text-white relative z-10">
+                                <div class="text-6xl mb-6">🔬</div>
+                                <h3 class="text-3xl font-bold mb-2">Secondary School</h3>
+                                <p class="text-lg opacity-90">Ages 11-16</p>
+                            </div>
+                        </div>
+                        <div class="p-12">
+                            <h3 class="text-3xl font-bold text-gray-800 mb-6">Academic Mastery</h3>
+                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                                Advanced preparation through IGCSE certification with specialized tracks in sciences, humanities, and arts, developing critical thinking and research skills.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 mb-8">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-700">IGCSE Certification</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-700">Advanced Labs</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-700">Research Methods</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-700">Leadership Development</span>
+                                </div>
+                            </div>
+                            <button class="bg-green-500 text-white px-8 py-4 rounded-2xl font-semibold hover:bg-green-600 transition-colors">
+                                Explore Subjects
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IB Programme -->
+                <div class="card-modern rounded-3xl overflow-hidden">
+                    <div class="grid lg:grid-cols-2">
+                        <div class="p-12 order-2 lg:order-1">
+                            <h3 class="text-3xl font-bold text-gray-800 mb-6">IB Diploma Programme</h3>
+                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                                The gold standard in international education. Rigorous academics combined with global perspective development, preparing students for top universities worldwide.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 mb-8">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                    <span class="text-gray-700">IB Diploma</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                    <span class="text-gray-700">Extended Essay</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                    <span class="text-gray-700">Theory of Knowledge</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                    <span class="text-gray-700">CAS Programme</span>
+                                </div>
+                            </div>
+                            <button class="bg-purple-500 text-white px-8 py-4 rounded-2xl font-semibold hover:bg-purple-600 transition-colors">
+                                IB Requirements
+                            </button>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-400 to-violet-500 p-12 flex items-center justify-center relative overflow-hidden order-1 lg:order-2">
+                            <div class="absolute inset-0 bg-black/10"></div>
+                            <div class="text-center text-white relative z-10">
+                                <div class="text-6xl mb-6">🌟</div>
+                                <h3 class="text-3xl font-bold mb-2">IB Programme</h3>
+                                <p class="text-lg opacity-90">Ages 16-18</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section-modern py-20 gradient-mesh text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="inline-block glass-effect px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                    🏆 Student Success Stories
+                </span>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black mb-6">
+                    Excellence
+                    <span class="text-yellow-300 block">Recognized Globally</span>
+                </h2>
+                <p class="text-xl opacity-90 max-w-3xl mx-auto">
+                    Our students don't just succeed—they lead, innovate, and inspire change worldwide
+                </p>
+            </div>
+            
+            <!-- Achievement Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+                <div class="glass-effect p-8 rounded-3xl text-center">
+                    <div class="text-4xl font-black stats-counter mb-2">500+</div>
+                    <div class="text-sm opacity-80">Awards This Year</div>
+                </div>
+                <div class="glass-effect p-8 rounded-3xl text-center">
+                    <div class="text-4xl font-black stats-counter mb-2">150+</div>
+                    <div class="text-sm opacity-80">Academic Honors</div>
+                </div>
+                <div class="glass-effect p-8 rounded-3xl text-center">
+                    <div class="text-4xl font-black stats-counter mb-2">200+</div>
+                    <div class="text-sm opacity-80">Sports Medals</div>
+                </div>
+                <div class="glass-effect p-8 rounded-3xl text-center">
+                    <div class="text-4xl font-black stats-counter mb-2">100+</div>
+                    <div class="text-sm opacity-80">Innovation Awards</div>
+                </div>
+            </div>
+
+            <!-- Featured Achievements -->
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="glass-effect rounded-3xl overflow-hidden">
+                    <div class="p-8">
+                        <div class="w-20 h-20 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-3xl flex items-center justify-center mb-6 mx-auto">
+                            <span class="text-3xl">👩‍🎓</span>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold mb-2">Sarah Chen</h3>
+                            <p class="text-blue-300 font-semibold text-sm mb-4">Grade 11 • MB 2</p>
+                            <div class="bg-yellow-500 text-black px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block">
+                                🏆 Gold Medal
+                            </div>
+                            <h4 class="font-bold mb-3">International Math Olympiad</h4>
+                            <p class="text-sm opacity-90 leading-relaxed">
+                                Representing Southeast Asia, Sarah solved complex mathematical problems to claim gold in the prestigious international competition.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-3xl overflow-hidden">
+                    <div class="p-8">
+                        <div class="w-20 h-20 bg-gradient-to-r from-green-400 to-emerald-500 rounded-3xl flex items-center justify-center mb-6 mx-auto">
+                            <span class="text-3xl">👨‍🎨</span>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold mb-2">Ahmad Rizki</h3>
+                            <p class="text-green-300 font-semibold text-sm mb-4">Grade 10 • MB 1</p>
+                            <div class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block">
+                                🎨 1st Place
+                            </div>
+                            <h4 class="font-bold mb-3">UNESCO Art Competition</h4>
+                            <p class="text-sm opacity-90 leading-relaxed">
+                                First place winner in digital art with an environmental awareness piece that captured global attention and recognition.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-3xl overflow-hidden">
+                    <div class="p-8">
+                        <div class="w-20 h-20 bg-gradient-to-r from-purple-400 to-indigo-500 rounded-3xl flex items-center justify-center mb-6 mx-auto">
+                            <span class="text-3xl">👥</span>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold mb-2">Team Cosmos</h3>
+                            <p class="text-purple-300 font-semibold text-sm mb-4">Grade 11-12 • MB 6</p>
+                            <div class="bg-purple-500 text-white px-4 py-2 rounded-full text-sm font-bold mb-4 inline-block">
+                                🚀 NASA Honor
+                            </div>
+                            <h4 class="font-bold mb-3">Space Settlement Design</h4>
+                            <p class="text-sm opacity-90 leading-relaxed">
+                                Honorable mention for innovative space habitat design featuring sustainable living solutions for future exploration.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Events Section -->
+    <section id="news" class="section-modern py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-orange-100 text-orange-600 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                    📰 Latest Updates
+                </span>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 mb-6">
+                    News &
+                    <span class="text-gradient block">Upcoming Events</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Stay connected with the vibrant life at Mutiara Bangsa
+                </p>
+            </div>
+
+            <!-- News & Events Grid -->
+            <div class="space-y-8 lg:space-y-0 lg:grid lg:grid-cols-3 gap-8 mb-12">
+                <!-- Featured News -->
+                <div class="news-featured lg:col-span-2">
+                    <div class="card-modern rounded-3xl overflow-hidden h-full">
+                        <div class="relative">
+                            <div class="h-80 bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-black/20"></div>
+                                <div class="absolute top-6 left-6">
+                                    <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                        🔥 BREAKING NEWS
+                                    </span>
+                                </div>
+                                <div class="absolute bottom-6 left-6 right-6 text-white">
+                                    <div class="flex items-center space-x-2 mb-3">
+                                        <span class="text-sm opacity-80">December 15, 2024</span>
+                                        <span class="w-1 h-1 bg-white/60 rounded-full"></span>
+                                        <span class="text-sm opacity-80">Academic Achievement</span>
+                                    </div>
+                                    <h3 class="text-2xl md:text-3xl font-bold mb-3 leading-tight">
+                                        MB Students Win International Science Fair 2024
+                                    </h3>
+                                    <p class="text-sm md:text-base opacity-90 leading-relaxed">
+                                        Team from MB 2 Jurumudi takes first place in robotics category at the prestigious International Youth Science Fair in Singapore, competing against 500+ teams worldwide.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-2xl">👥</span>
+                                        <span class="text-sm text-gray-600">Team Innovators</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-2xl">🏆</span>
+                                        <span class="text-sm text-gray-600">Gold Medal</span>
+                                    </div>
+                                </div>
+                                <button class="text-blue-600 hover:text-blue-800 font-semibold text-sm hover:translate-x-1 transition-all">
+                                    Read Full Story →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="space-y-6">
+                    <div class="card-modern rounded-3xl p-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-green-500 text-white rounded-2xl p-3 flex-shrink-0">
+                                <div class="text-center">
+                                    <div class="text-xs font-bold">DEC</div>
+                                    <div class="text-lg font-black">20</div>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-semibold mb-2">
+                                    Open House
+                                </span>
+                                <h4 class="font-bold text-gray-800 mb-2">Campus Open Day 2024</h4>
+                                <p class="text-sm text-gray-600 mb-3">Experience MB life firsthand with campus tours, student performances, and meet our teachers.</p>
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <span>📍 All Campuses</span>
+                                    <span class="mx-2">•</span>
+                                    <span>⏰ 9:00 AM - 4:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-modern rounded-3xl p-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-500 text-white rounded-2xl p-3 flex-shrink-0">
+                                <div class="text-center">
+                                    <div class="text-xs font-bold">JAN</div>
+                                    <div class="text-lg font-black">08</div>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block bg-purple-100 text-purple-600 px-2 py-1 rounded-full text-xs font-semibold mb-2">
+                                    Academic
+                                </span>
+                                <h4 class="font-bold text-gray-800 mb-2">IB Information Session</h4>
+                                <p class="text-sm text-gray-600 mb-3">Learn about our IB Diploma Programme and university preparation pathways.</p>
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <span>📍 MB 1 Auditorium</span>
+                                    <span class="mx-2">•</span>
+                                    <span>⏰ 7:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-modern rounded-3xl p-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-orange-500 text-white rounded-2xl p-3 flex-shrink-0">
+                                <div class="text-center">
+                                    <div class="text-xs font-bold">JAN</div>
+                                    <div class="text-lg font-black">15</div>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <span class="inline-block bg-orange-100 text-orange-600 px-2 py-1 rounded-full text-xs font-semibold mb-2">
+                                    Competition
+                                </span>
+                                <h4 class="font-bold text-gray-800 mb-2">Inter-Campus Science Olympiad</h4>
+                                <p class="text-sm text-gray-600 mb-3">Annual competition showcasing STEM excellence across all MB campuses.</p>
+                                <div class="flex items-center text-xs text-gray-500">
+                                    <span>📍 MB 2 Science Center</span>
+                                    <span class="mx-2">•</span>
+                                    <span>⏰ All Day</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent News Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-modern rounded-3xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-teal-400 to-cyan-500 relative">
+                        <div class="absolute inset-0 bg-black/10"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-teal-600 text-white px-2 py-1 rounded-full text-xs font-bold">
+                                Sports
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <h4 class="font-bold mb-1">Swimming Team Dominates Regional Championships</h4>
+                            <p class="text-xs opacity-80">December 10, 2024</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-gray-600 mb-4">MB aquatic athletes secure 12 medals including 5 golds at the Jakarta Regional Swimming Championships.</p>
+                        <button class="text-teal-600 hover:text-teal-800 font-semibold text-sm">Read More →</button>
+                    </div>
+                </div>
+
+                <div class="card-modern rounded-3xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-pink-400 to-rose-500 relative">
+                        <div class="absolute inset-0 bg-black/10"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-pink-600 text-white px-2 py-1 rounded-full text-xs font-bold">
+                                Arts
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <h4 class="font-bold mb-1">Annual Art Exhibition Opens at MB 5</h4>
+                            <p class="text-xs opacity-80">December 8, 2024</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-gray-600 mb-4">Student artwork showcasing creativity and innovation now on display at our Creative Campus gallery.</p>
+                        <button class="text-pink-600 hover:text-pink-800 font-semibold text-sm">Read More →</button>
+                    </div>
+                </div>
+
+                <div class="card-modern rounded-3xl overflow-hidden">
+                    <div class="h-48 bg-gradient-to-br from-indigo-400 to-blue-500 relative">
+                        <div class="absolute inset-0 bg-black/10"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-indigo-600 text-white px-2 py-1 rounded-full text-xs font-bold">
+                                Technology
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <h4 class="font-bold mb-1">New AI Lab Opens at MB 6</h4>
+                            <p class="text-xs opacity-80">December 5, 2024</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-sm text-gray-600 mb-4">State-of-the-art artificial intelligence laboratory equipped with latest technology for student research.</p>
+                        <button class="text-indigo-600 hover:text-indigo-800 font-semibold text-sm">Read More →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter Signup -->
+            <div class="mt-16">
+                <div class="card-modern rounded-3xl p-8 md:p-12 text-center bg-gradient-to-r from-blue-50 to-purple-50">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="text-4xl mb-4">📧</div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">Stay in the Loop</h3>
+                        <p class="text-gray-600 mb-8">Get the latest news, events, and achievements delivered to your inbox weekly.</p>
+                        <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onsubmit="handleNewsletterSubmit(event)">
+                            <input type="email" placeholder="Enter your email address" class="flex-1 px-4 py-3 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                            <button type="submit" class="btn-modern text-white px-6 py-3 rounded-2xl font-semibold whitespace-nowrap">
+                                Subscribe
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-modern py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-blue-100 text-blue-600 px-4 py-2 rounded-full text-sm font-semibold mb-6">
+                    Join Our Community
+                </span>
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 mb-6">
+                    Ready to
+                    <span class="text-gradient block">Shape Your Future?</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Take the first step towards an extraordinary educational journey
+                </p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <form class="card-modern contact-form rounded-3xl" onsubmit="handleSubmit(event)">
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Campus of Interest</label>
+                            <select class="w-full px-4 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all" required>
+                                <option value="">Choose your preferred campus</option>
+                                <option value="mb1">MB 1 - Cipondoh Indah (Heritage Campus)</option>
+                                <option value="mb2">MB 2 - Jurumudi (STEM Hub)</option>
+                                <option value="mb3">MB 3 - Jelambar Baru (Global Campus)</option>
+                                <option value="mb5">MB 5 - Pakojan (Creative Campus)</option>
+                                <option value="mb6">MB 6 - Vila Permata (Tech Hub)</option>
+                                <option value="mb7">MB 7 - Citra Maja Raya (R&D Center)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Tell Us About Your Goals</label>
+                            <textarea rows="4" class="w-full px-4 py-4 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none" placeholder="Share your educational aspirations and what excites you about learning..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-modern text-white py-4 rounded-2xl font-semibold text-lg">
+                            Start My Journey
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">MB</span>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-bold">Mutiara Bangsa</span>
+                            <div class="text-sm text-gray-400">Future-Ready Education</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed max-w-md">
+                        Pioneering tomorrow's education today. Where innovation meets excellence, and every student becomes a global leader.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Admissions</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Academic Programs</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Student Life</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Alumni Network</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Contact</h4>
+                    <div class="space-y-3 text-gray-400">
+                        <p>📧 info@mutiarabangsa.edu</p>
+                        <p>📞 +62 21 55743322</p>
+                        <p>📍 Cipondoh Indah, Tangerang</p>
+                        <div class="flex space-x-4 mt-6">
+                            <div class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer">
+                                <span class="text-sm">📘</span>
+                            </div>
+                            <div class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-blue-400 transition-colors cursor-pointer">
+                                <span class="text-sm">🐦</span>
+                            </div>
+                            <div class="w-10 h-10 bg-gray-800 rounded-xl flex items-center justify-center hover:bg-red-600 transition-colors cursor-pointer">
+                                <span class="text-sm">📺</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Mutiara Bangsa Educational Institution. Shaping tomorrow's leaders today.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scroll-progress');
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.offsetHeight - window.innerHeight;
+            const scrollPercent = scrollTop / docHeight;
+            scrollProgress.style.transform = `scaleX(${scrollPercent})`;
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Form submission handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const firstName = event.target.querySelector('input[type="text"]').value;
+            const email = event.target.querySelector('input[type="email"]').value;
+            
+            // Show success message
+            alert(`🎉 Welcome to the Mutiara Bangsa family, ${firstName}! We've received your application and will contact you at ${email} within 24 hours to begin your extraordinary educational journey.`);
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Newsletter submission handler
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            
+            const email = event.target.querySelector('input[type="email"]').value;
+            
+            // Show success message
+            alert(`📧 Thank you for subscribing! You'll receive our weekly newsletter at ${email} with the latest news, events, and student achievements from Mutiara Bangsa.`);
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.card-modern, .glass-effect').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stats-counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent.replace(/\D/g, ''));
+                const suffix = counter.textContent.replace(/\d/g, '');
+                let current = 0;
+                const increment = target / 50;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current) + suffix;
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target + suffix;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        document.querySelectorAll('.stats-counter').forEach(counter => {
+            statsObserver.observe(counter.closest('section'));
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98731259c19d9998',t:'MTc1OTIyODUwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
